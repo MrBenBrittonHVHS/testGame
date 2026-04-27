@@ -3,15 +3,16 @@ let me;
 let myName
 let oldPos = [0, 0];
 let peeps = {};
+
 function setup() {
-    myName = Math.floor(random()*1000000);
+    myName = Math.floor(random() * 1000000);
     console.log("Game Setup")
 
     let cnv = new createCanvas(windowWidth, windowHeight);
     console.log("Game Setup")
-    me = new Sprite(width / 2, height / 2, 50,'n')
+    me = new Sprite(width / 2, height / 2, 50, 'n')
     firebase.database().ref('/players/').on('value', movePeeps)
-    firebase.database().ref('/players/'+myName).onDisconnect().remove();
+    firebase.database().ref('/players/' + myName).onDisconnect().remove();
 }
 
 function draw() {
@@ -33,7 +34,7 @@ function move() {
     if (kb.pressing('down')) {
         me.y += 1;
     }
-    if (frameCount % 10 == 0) {
+    if (frameCount % 1 == 0) {
         if (oldPos[0] == me.x && oldPos[1] == me.y) {
             //Nochange
 
@@ -44,7 +45,7 @@ function move() {
                 {
                     x: me.x,
                     y: me.y
-                } 
+                }
             )
             console.log(frameCount)
             oldPos[0] = me.x
@@ -53,19 +54,17 @@ function move() {
     }
 }
 
-function movePeeps(snapshot){
+function movePeeps(snapshot) {
     data = snapshot.val()
-    console.log("Me is "+myName)
-    for (name of Object.keys(data)){
-        if (name != myName){
-            if(Object.keys(peeps).includes(name)) {
-peeps[name].x = data[name].x;
-peeps[name].y = data[name].y;
-
-            }  else{
-                   peeps[name] = new Sprite(data[name].x,data[name].y, 50,'n')
+    console.log("Me is " + myName)
+    for (name of Object.keys(data)) {
+        if (name != myName) {
+            if (Object.keys(peeps).includes(name)) {
+                peeps[name].x = data[name].x;
+                peeps[name].y = data[name].y;
+            } else {
+                peeps[name] = new Sprite(data[name].x, data[name].y, 50, 'n')
             }
         }
     }
-     
 }
