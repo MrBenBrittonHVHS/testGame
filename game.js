@@ -11,6 +11,7 @@ function setup() {
     console.log("Game Setup")
     me = new Sprite(width / 2, height / 2, 50,'n')
     firebase.database().ref('/players/').on('value', movePeeps)
+    firebase.database().ref('/players/'+myName).onDisconnect().remove();
 }
 
 function draw() {
